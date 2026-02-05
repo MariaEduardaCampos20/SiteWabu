@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexa - Soluções Tecnológicas Inteligentes desenvolvidas por mulheres. Automação, chatbots e inovação para o seu negócio.">
+    <title>Nexa - Soluções Tecnológicas Inteligentes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">
+                <svg class="navbar-logo" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="url(#gradient1)"/>
+                    <path d="M8 12L16 8L24 12V20L16 24L8 20V12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="gradient1" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#7c3aed"/>
+                            <stop offset="1" stop-color="#06b6d4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="navbar-title">Nexa</span>
+            </div>
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="#features" class="navbar-link">Soluções</a>
+                <a href="#wabu" class="navbar-link">Wabu</a>
+                <a href="#about" class="navbar-link">Sobre</a>
+                <a href="#contact" class="btn btn-primary btn-small">Contato</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-gradient"></div>
+        <div class="container hero-content">
+            <div class="hero-left">
+                <div class="hero-badge">✨ Inovação em TI, feita com Resultados.</div>
+                <h1 class="hero-title">
+                    Automação que gera <span class="gradient-text">resultado</span>
+                </h1>
+                <p class="hero-description">
+                    Soluções tecnológicas inteligentes desenvolvidas por três mulheres apaixonadas por inovação. Transformamos desafios em oportunidades de crescimento.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" data-action="signup">
+                        Começar Agora
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                    <button class="btn btn-outline btn-large" data-action="demo">
+                        Ver Demonstração
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <p class="stat-number">3</p>
+                        <p class="stat-label">Fundadoras</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <p class="stat-number">∞</p>
+                        <p class="stat-label">Possibilidades</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <p class="stat-number" data-count="100">0</p>
+                        <p class="stat-label">% Dedicação</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-bg"></div>
+                    <svg class="hero-placeholder" viewBox="0 0 400 400" fill="none">
+                        <rect width="400" height="400" rx="24" fill="url(#heroGradient)"/>
+                        <circle cx="200" cy="150" r="50" fill="white" opacity="0.2"/>
+                        <rect x="100" y="250" width="200" height="20" rx="10" fill="white" opacity="0.2"/>
+                        <rect x="120" y="290" width="160" height="20" rx="10" fill="white" opacity="0.2"/>
+                        <defs>
+                            <linearGradient id="heroGradient" x1="0" y1="0" x2="400" y2="400">
+                                <stop stop-color="#7c3aed"/>
+                                <stop offset="1" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Por que escolher a Nexa?</h2>
+                <p class="section-subtitle">
+                    Combinamos expertise técnica com visão inovadora para resolver seus problemas de TI
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Soluções Rápidas</h3>
+                    <p class="feature-description">
+                        Implementação ágil de tecnologias que transformam seu negócio em dias, não meses.
+                    </p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #06b6d4, #22d3ee);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Wabu - Seu Assistente</h3>
+                    <p class="feature-description">
+                        Chatbot inteligente que automatiza atendimento e resolve problemas 24/7.
+                    </p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #7c3aed, #06b6d4);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <path d="M12 1v6m0 6v6"></path>
+                            <path d="M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24"></path>
+                            <path d="M1 12h6m6 0h6"></path>
+                            <path d="M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Automação Inteligente</h3>
+                    <p class="feature-description">
+                        Processos otimizados que reduzem custos e aumentam produtividade exponencialmente.
+                    </p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #06b6d4, #7c3aed);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Equipe Dedicada</h3>
+                    <p class="feature-description">
+                        Suporte humanizado de profissionais que entendem seus desafios únicos.
+                    </p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Crescimento Escalável</h3>
+                    <p class="feature-description">
+                        Soluções que crescem com seu negócio, sem limitações técnicas.
+                    </p>
+                </div>
+
+                <div class="feature-card" data-aos>
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #06b6d4, #22d3ee);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Garantia de Qualidade</h3>
+                    <p class="feature-description">
+                        Comprometidas com excelência em cada projeto que desenvolvemos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wabu Section -->
+    <section id="wabu" class="wabu">
+        <div class="container wabu-content">
+            <div class="wabu-left" data-aos>
+                <h2 class="section-title">Conheça o <span class="text-cyan">Wabu</span></h2>
+                <p class="wabu-description">
+                    Nosso chatbot inteligente revoluciona a forma como você interage com seus clientes. Disponível 24/7, aprende com cada conversa e entrega resultados reais.
+                </p>
+                <ul class="wabu-features">
+                    <li class="wabu-feature">
+                        <div class="wabu-check">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>Respostas inteligentes e personalizadas</span>
+                    </li>
+                    <li class="wabu-feature">
+                        <div class="wabu-check">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>Integração com WhatsApp e outros canais</span>
+                    </li>
+                    <li class="wabu-feature">
+                        <div class="wabu-check">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>Análise de sentimento em tempo real</span>
+                    </li>
+                    <li class="wabu-feature">
+                        <div class="wabu-check">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>Escalabilidade sem limites</span>
+                    </li>
+                    <li class="wabu-feature">
+                        <div class="wabu-check">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <span>Suporte multilíngue</span>
+                    </li>
+                </ul>
+                <button class="btn btn-cyan btn-large" data-action="test-wabu">
+                    Testar Wabu Agora
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="wabu-right" data-aos>
+                <div class="wabu-image-wrapper">
+                    <div class="wabu-float-card wabu-float-1">
+                        <div class="float-icon">💬</div>
+                        <div class="float-text">Atendimento 24/7</div>
+                    </div>
+                    <div class="wabu-float-card wabu-float-2">
+                        <div class="float-icon">🚀</div>
+                        <div class="float-text">Resposta Rápida</div>
+                    </div>
+                    <svg class="wabu-placeholder" viewBox="0 0 400 400" fill="none">
+                        <rect width="400" height="400" rx="24" fill="url(#wabuGradient)"/>
+                        <rect x="50" y="80" width="300" height="60" rx="12" fill="white" opacity="0.2"/>
+                        <rect x="50" y="160" width="250" height="60" rx="12" fill="white" opacity="0.3"/>
+                        <rect x="100" y="240" width="250" height="60" rx="12" fill="white" opacity="0.2"/>
+                        <circle cx="200" cy="340" r="30" fill="white" opacity="0.3"/>
+                        <defs>
+                            <linearGradient id="wabuGradient" x1="0" y1="0" x2="400" y2="400">
+                                <stop stop-color="#06b6d4"/>
+                                <stop offset="1" stop-color="#7c3aed"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O que nossos clientes dizem</h2>
+                <p class="section-subtitle">Resultados reais de quem confia na Nexa</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "A Nexa transformou completamente nosso atendimento ao cliente. O Wabu reduziu em 70% o tempo de resposta!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MR</div>
+                        <div class="author-info">
+                            <p class="author-name">Maria Rodrigues</p>
+                            <p class="author-role">CEO, TechStart</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Equipe excepcional! Implementaram nossa automação em tempo recorde e com qualidade impecável."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div class="author-info">
+                            <p class="author-name">João Silva</p>
+                            <p class="author-role">CTO, Inovare</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Profissionalismo e dedicação em cada detalhe. Recomendo a Nexa para qualquer empresa que busca inovação."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AC</div>
+                        <div class="author-info">
+                            <p class="author-name">Ana Costa</p>
+                            <p class="author-role">Diretora, Connecta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta">
+        <div class="container cta-content">
+            <h2 class="cta-title">Pronto para transformar seu negócio?</h2>
+            <p class="cta-subtitle">
+                Junte-se a empresas que já estão revolucionando sua forma de trabalhar com a Nexa
+            </p>
+            <button class="btn btn-white btn-large" data-action="schedule">
+                Agendar Demonstração
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <svg class="footer-logo" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#footerGradient)"/>
+                            <path d="M8 12L16 8L24 12V20L16 24L8 20V12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="footerGradient" x1="0" y1="0" x2="32" y2="32">
+                                    <stop stop-color="#7c3aed"/>
+                                    <stop offset="1" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="footer-title">Nexa</span>
+                    </div>
+                    <p class="footer-text">Soluções tecnológicas inteligentes para o futuro do seu negócio.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Produto</h4>
+                    <ul class="footer-links">
+                        <li><a href="#wabu" class="footer-link">Wabu</a></li>
+                        <li><a href="#features" class="footer-link">Recursos</a></li>
+                        <li><a href="#" class="footer-link">Preços</a></li>
+                        <li><a href="#" class="footer-link">Documentação</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Empresa</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about" class="footer-link">Sobre</a></li>
+                        <li><a href="#" class="footer-link">Blog</a></li>
+                        <li><a href="#contact" class="footer-link">Contato</a></li>
+                        <li><a href="#" class="footer-link">Carreiras</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-heading">Suporte</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Central de Ajuda</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                        <li><a href="#" class="footer-link">Status</a></li>
+                        <li><a href="#" class="footer-link">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Nexa. Todos os direitos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#" class="footer-link">Privacidade</a>
+                    <a href="#" class="footer-link">Termos de Uso</a>
+                    <a href="#" class="footer-link">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Voltar ao topo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
