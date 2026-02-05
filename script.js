@@ -201,7 +201,7 @@ function initCounters() {
     const counterElement = document.querySelector('[data-count]');
     if (!counterElement) return;
     
-    const target = parseInt(counterElement.dataset.count);
+    const target = parseInt(counterElement.dataset.count, 10);
     const counter = new AnimatedCounter(counterElement, target);
     
     const observer = new IntersectionObserver((entries) => {
@@ -254,8 +254,9 @@ class ScrollToTop {
 // ============================================
 
 class InteractiveButtons {
-    constructor() {
+    constructor(formValidator) {
         this.buttons = document.querySelectorAll('.btn');
+        this.formValidator = formValidator;
         this.init();
     }
     
@@ -354,9 +355,9 @@ class InteractiveButtons {
     openDemoModal() {
         const modal = this.createModal('demo');
         modal.innerHTML = `
-            <div class="modal-overlay" onclick="this.parentElement.remove()">
-                <div class="modal-content" onclick="event.stopPropagation()">
-                    <button class="modal-close" onclick="this.closest('.modal').remove()">
+            <div class="modal-overlay">
+                <div class="modal-content">
+                    <button class="modal-close" type="button" aria-label="Fechar">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -388,10 +389,10 @@ class InteractiveButtons {
                             </ul>
                         </div>
                         <div class="modal-actions">
-                            <button class="btn btn-outline" onclick="this.closest('.modal').remove()">
+                            <button class="btn btn-outline" type="button" data-modal-close>
                                 Fechar
                             </button>
-                            <button class="btn btn-primary" onclick="window.location.href='cadastro.html'">
+                            <button class="btn btn-primary" type="button" data-action="signup">
                                 Começar Agora
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -404,6 +405,7 @@ class InteractiveButtons {
             </div>
         `;
         document.body.appendChild(modal);
+        this.attachModalHandlers(modal);
         setTimeout(() => modal.classList.add('active'), 10);
     }
     
@@ -414,9 +416,9 @@ class InteractiveButtons {
     openScheduleModal() {
         const modal = this.createModal('schedule');
         modal.innerHTML = `
-            <div class="modal-overlay" onclick="this.parentElement.remove()">
-                <div class="modal-content" onclick="event.stopPropagation()">
-                    <button class="modal-close" onclick="this.closest('.modal').remove()">
+            <div class="modal-overlay">
+                <div class="modal-content">
+                    <button class="modal-close" type="button" aria-label="Fechar">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="18" y1="6" x2="6" y2="18"></line>
                             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -437,7 +439,7 @@ class InteractiveButtons {
                                         </svg>
                                         Nome Completo
                                     </label>
-                                    <input type="text" class="form-input" placeholder="Seu nome" required>
+                                    <input type="text" class="form-input" name="nome" placeholder="Seu nome" required>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">
@@ -447,7 +449,7 @@ class InteractiveButtons {
                                         </svg>
                                         Email
                                     </label>
-                                    <input type="email" class="form-input" placeholder="seu@email.com" required>
+                                    <input type="email" class="form-input" name="email" placeholder="seu@email.com" required>
                                 </div>
                             </div>
                             <div class="form-row">
@@ -461,7 +463,7 @@ class InteractiveButtons {
                                         </svg>
                                         Data Preferida
                                     </label>
-                                    <input type="date" class="form-input" required>
+                                    <input type="date" class="form-input" name="data" required>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">
@@ -471,7 +473,7 @@ class InteractiveButtons {
                                         </svg>
                                         Horário
                                     </label>
-                                    <select class="form-input" required>
+                                    <select class="form-input" name="horario" required>
                                         <option value="">Selecione</option>
                                         <option value="09:00">09:00 - 10:00</option>
                                         <option value="10:00">10:00 - 11:00</option>
@@ -489,10 +491,10 @@ class InteractiveButtons {
                                     </svg>
                                     Mensagem (opcional)
                                 </label>
-                                <textarea class="form-input" rows="3" placeholder="Conte-nos um pouco sobre seu interesse..."></textarea>
+                                <textarea class="form-input" name="mensagem" rows="3" placeholder="Conte-nos um pouco sobre seu interesse..."></textarea>
                             </div>
                             <div class="modal-actions">
-                                <button type="button" class="btn btn-outline" onclick="this.closest('.modal').remove()">
+                                <button type="button" class="btn btn-outline" data-modal-close>
                                     Cancelar
                                 </button>
                                 <button type="submit" class="btn btn-primary">
@@ -508,12 +510,19 @@ class InteractiveButtons {
             </div>
         `;
         document.body.appendChild(modal);
+        this.attachModalHandlers(modal);
         setTimeout(() => modal.classList.add('active'), 10);
         
         // Adicionar handler do formulário
         const form = modal.querySelector('#scheduleForm');
+        if (this.formValidator) {
+            this.formValidator.attachForm(form);
+        }
         form.addEventListener('submit', (e) => {
             e.preventDefault();
+            if (this.formValidator && !this.formValidator.validateForm(form)) {
+                return;
+            }
             this.submitScheduleForm(form);
         });
     }
@@ -526,12 +535,11 @@ class InteractiveButtons {
         const submitBtn = form.querySelector('button[type="submit"]');
         const formData = new FormData(form);
         const data = {
-            nome: formData.get('nome') || form.querySelector('input[type="text"]').value,
-            email: formData.get('email') || form.querySelector('input[type="email"]').value,
-            telefone: formData.get('telefone'),
-            data: formData.get('data') || form.querySelector('input[type="date"]').value,
-            horario: formData.get('horario') || form.querySelector('select').value,
-            mensagem: formData.get('mensagem') || form.querySelector('textarea')?.value
+            nome: formData.get('nome')?.trim(),
+            email: formData.get('email')?.trim(),
+            data: formData.get('data'),
+            horario: formData.get('horario'),
+            mensagem: formData.get('mensagem')?.trim()
         };
         
         submitBtn.disabled = true;
@@ -584,6 +592,29 @@ class InteractiveButtons {
         modal.id = `modal-${id}`;
         return modal;
     }
+
+    attachModalHandlers(modal) {
+        const overlay = modal.querySelector('.modal-overlay');
+        const content = modal.querySelector('.modal-content');
+        const closeButtons = modal.querySelectorAll('[data-modal-close], .modal-close');
+        const actionButtons = modal.querySelectorAll('[data-action]');
+
+        if (overlay && content) {
+            overlay.addEventListener('click', () => modal.remove());
+            content.addEventListener('click', (event) => event.stopPropagation());
+        }
+
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => modal.remove());
+        });
+
+        actionButtons.forEach(button => {
+            const action = button.getAttribute('data-action');
+            if (action) {
+                button.addEventListener('click', () => this.handleAction(action, button));
+            }
+        });
+    }
     
     handleContact() {
         // Scroll para seção de contato
@@ -632,32 +663,41 @@ class FormValidator {
     
     init() {
         this.forms.forEach(form => {
-            form.addEventListener('submit', (e) => this.handleSubmit(e, form));
-            
-            // Validação em tempo real
-            const inputs = form.querySelectorAll('input, textarea');
-            inputs.forEach(input => {
-                input.addEventListener('blur', () => this.validateField(input));
-                input.addEventListener('input', () => this.clearError(input));
-            });
+            this.attachForm(form);
+        });
+    }
+
+    attachForm(form) {
+        form.addEventListener('submit', (e) => this.handleSubmit(e, form));
+
+        // Validação em tempo real
+        const inputs = form.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('blur', () => this.validateField(input));
+            input.addEventListener('input', () => this.clearError(input));
+            input.addEventListener('change', () => this.clearError(input));
         });
     }
     
     handleSubmit(event, form) {
         event.preventDefault();
         
-        const inputs = form.querySelectorAll('input[required], textarea[required]');
+        if (this.validateForm(form)) {
+            this.submitForm(form);
+        }
+    }
+
+    validateForm(form) {
+        const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
         let isValid = true;
-        
+
         inputs.forEach(input => {
             if (!this.validateField(input)) {
                 isValid = false;
             }
         });
-        
-        if (isValid) {
-            this.submitForm(form);
-        }
+
+        return isValid;
     }
     
     validateField(input) {
@@ -716,7 +756,7 @@ class FormValidator {
     submitForm(form) {
         // Simular envio do formulário
         const submitButton = form.querySelector('button[type="submit"]');
-        const originalText = submitButton.textContent;
+        const originalContent = submitButton.innerHTML;
         
         submitButton.disabled = true;
         submitButton.textContent = 'Enviando...';
@@ -728,7 +768,7 @@ class FormValidator {
             // Resetar formulário
             form.reset();
             submitButton.disabled = false;
-            submitButton.textContent = originalText;
+            submitButton.innerHTML = originalContent;
             
             // Mostrar mensagem de sucesso
             this.showSuccessMessage(form);
@@ -815,275 +855,19 @@ class ParallaxEffect {
 }
 
 // ============================================
-// INJETAR ESTILOS DE ANIMAÇÃO
-// ============================================
-
-function injectAnimationStyles() {
-    const style = document.createElement('style');
-    style.textContent = `
-        .ripple {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            transform: scale(0);
-            animation: rippleEffect 0.6s ease-out;
-            pointer-events: none;
-        }
-        
-        @keyframes rippleEffect {
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
-        }
-        
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 16px 24px;
-            border-radius: 12px;
-            background: white;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-            font-weight: 500;
-            z-index: 10000;
-            transform: translateX(400px);
-            transition: transform 0.3s ease;
-        }
-        
-        .notification.show {
-            transform: translateX(0);
-        }
-        
-        .notification-success {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-        }
-        
-        .notification-info {
-            background: linear-gradient(135deg, #06b6d4, #0891b2);
-            color: white;
-        }
-        
-        .notification-error {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-            color: white;
-        }
-        
-        .error-message {
-            display: block;
-            color: #ef4444;
-            font-size: 14px;
-            margin-top: 8px;
-        }
-        
-        input.error, textarea.error {
-            border-color: #ef4444 !important;
-        }
-        
-        .success-message {
-            padding: 16px;
-            background: #10b981;
-            color: white;
-            border-radius: 8px;
-            margin-top: 16px;
-            transition: opacity 0.3s;
-        }
-        
-        /* Modal Styles */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 10000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .modal.active {
-            opacity: 1;
-        }
-        
-        .modal-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .modal-content {
-            background: white;
-            border-radius: 24px;
-            max-width: 700px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            position: relative;
-            animation: modalSlideIn 0.3s ease;
-        }
-        
-        @keyframes modalSlideIn {
-            from {
-                transform: translateY(-50px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            width: 40px;
-            height: 40px;
-            border: none;
-            background: #f3f4f6;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            z-index: 1;
-        }
-        
-        .modal-close:hover {
-            background: #e5e7eb;
-            transform: rotate(90deg);
-        }
-        
-        .modal-header {
-            padding: 40px 40px 20px;
-            text-align: center;
-        }
-        
-        .modal-header h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #111827;
-        }
-        
-        .modal-header p {
-            color: #6b7280;
-            font-size: 1rem;
-        }
-        
-        .modal-body {
-            padding: 20px 40px 40px;
-        }
-        
-        .video-wrapper {
-            border-radius: 16px;
-            overflow: hidden;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        }
-        
-        .demo-features {
-            background: #f9fafb;
-            padding: 24px;
-            border-radius: 16px;
-            margin-bottom: 24px;
-        }
-        
-        .demo-features h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: #111827;
-        }
-        
-        .demo-features ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        
-        .demo-features li {
-            padding: 8px 0;
-            color: #4b5563;
-            font-size: 0.95rem;
-        }
-        
-        .modal-actions {
-            display: flex;
-            gap: 12px;
-            justify-content: flex-end;
-        }
-        
-        .schedule-form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-        
-        @media (max-width: 640px) {
-            .modal-content {
-                border-radius: 16px;
-            }
-            
-            .modal-header,
-            .modal-body {
-                padding: 24px;
-            }
-            
-            .modal-header h2 {
-                font-size: 1.5rem;
-            }
-            
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-            
-            .modal-actions {
-                flex-direction: column;
-            }
-            
-            .modal-actions .btn {
-                width: 100%;
-            }
-        }
-    `;
-    document.head.appendChild(style);
-}
-
-// ============================================
 // INICIALIZAÇÃO
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🚀 Nexa Landing Page inicializada!');
     
-    // Injetar estilos de animação
-    injectAnimationStyles();
-    
     // Inicializar componentes
     new Navigation();
     new SmoothScroll();
     new ScrollAnimations();
     new ScrollToTop();
-    new InteractiveButtons();
-    new FormValidator();
+    const formValidator = new FormValidator();
+    new InteractiveButtons(formValidator);
     new LazyImageLoader();
     new ParallaxEffect();
     
